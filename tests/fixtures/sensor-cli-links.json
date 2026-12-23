@@ -1,0 +1,136 @@
+{
+	"root": "/work/api",
+	"git": [
+		{
+			"args": ["rev-parse", "--show-toplevel"],
+			"code": 0,
+			"stdout": "/work/api\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "remote", "get-url", "origin"],
+			"code": 0,
+			"stdout": "git@github.com:acme/api.git\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "--short", "HEAD"],
+			"code": 0,
+			"stdout": "feature-x\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "refs/remotes/origin/HEAD"],
+			"code": 0,
+			"stdout": "refs/remotes/origin/main\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "merge-base", "HEAD", "origin/main"],
+			"code": 0,
+			"stdout": "d539db1386949eded7d5347bcdb45cde9f64b057\n",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"-M",
+				"d539db1386949eded7d5347bcdb45cde9f64b057"
+			],
+			"code": 0,
+			"stdout": "diff --git a/a.ts b/a.ts\nindex cc798ff..66d48fc 100644\n--- a/a.ts\n+++ b/a.ts\n@@ -1 +1 @@\n-export const a = 1;\n+export const a = 2;\ndiff --git a/dirlink b/dirlink\nnew file mode 120000\nindex 0000000..5c457d7\n--- /dev/null\n+++ b/dirlink\n@@ -0,0 +1 @@\n+docs\n\\ No newline at end of file\ndiff --git a/old-link b/old-link\nindex 417ce6b..89f9dc8 120000\n--- a/old-link\n+++ b/old-link\n@@ -1 +1 @@\n-a.ts\n\\ No newline at end of file\n+../outside-secret.txt\n\\ No newline at end of file\ndiff --git a/old2 b/renamed-link\nsimilarity index 100%\nrename from old2\nrename to renamed-link\ndiff --git a/sub b/sub\nindex 34a7ec0..180a9a9 160000\n--- a/sub\n+++ b/sub\n@@ -1 +1 @@\n-Subproject commit 34a7ec07cc1e49453b5b286a509cb775e2114f1d\n+Subproject commit 180a9a9e17c547d0e75bfb1c6aa7050dbcd118c1\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "ls-files", "--others", "--exclude-standard", "-z"],
+			"code": 0,
+			"stdout": "untracked-dirlink\u0000untracked-link\u0000",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"--no-index",
+				"--",
+				"/dev/null",
+				"untracked-dirlink"
+			],
+			"code": 1,
+			"stdout": "",
+			"stderr": "error: Could not access 'untracked-dirlink/null'\n"
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"--no-index",
+				"--",
+				"/dev/null",
+				"untracked-link"
+			],
+			"code": 1,
+			"stdout": "diff --git a/untracked-link b/untracked-link\nnew file mode 120000\nindex 0000000..89f9dc8\n--- /dev/null\n+++ b/untracked-link\n@@ -0,0 +1 @@\n+../outside-secret.txt\n\\ No newline at end of file\n",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"-M",
+				"d539db1386949eded7d5347bcdb45cde9f64b057",
+				"HEAD"
+			],
+			"code": 0,
+			"stdout": "diff --git a/a.ts b/a.ts\nindex cc798ff..66d48fc 100644\n--- a/a.ts\n+++ b/a.ts\n@@ -1 +1 @@\n-export const a = 1;\n+export const a = 2;\ndiff --git a/dirlink b/dirlink\nnew file mode 120000\nindex 0000000..5c457d7\n--- /dev/null\n+++ b/dirlink\n@@ -0,0 +1 @@\n+docs\n\\ No newline at end of file\ndiff --git a/old-link b/old-link\nindex 417ce6b..89f9dc8 120000\n--- a/old-link\n+++ b/old-link\n@@ -1 +1 @@\n-a.ts\n\\ No newline at end of file\n+../outside-secret.txt\n\\ No newline at end of file\ndiff --git a/old2 b/renamed-link\nsimilarity index 100%\nrename from old2\nrename to renamed-link\ndiff --git a/sub b/sub\nindex 34a7ec0..180a9a9 160000\n--- a/sub\n+++ b/sub\n@@ -1 +1 @@\n-Subproject commit 34a7ec07cc1e49453b5b286a509cb775e2114f1d\n+Subproject commit 180a9a9e17c547d0e75bfb1c6aa7050dbcd118c1\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "show", "HEAD:a.ts"],
+			"code": 0,
+			"stdout": "export const a = 2;\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "show", "HEAD:renamed-link"],
+			"code": 0,
+			"stdout": "docs/x.md",
+			"stderr": ""
+		}
+	],
+	"files": {
+		"/work/api/a.ts": "export const a = 2;\n"
+	},
+	"links": {
+		"/work/api/renamed-link": "docs/x.md"
+	}
+}

@@ -1,0 +1,61 @@
+{
+	"root": "/work/api",
+	"git": [
+		{
+			"args": ["rev-parse", "--show-toplevel"],
+			"code": 0,
+			"stdout": "/work/api\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "remote", "get-url", "origin"],
+			"code": 0,
+			"stdout": "git@github.com:acme/api.git\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "--short", "HEAD"],
+			"code": 0,
+			"stdout": "feature-x\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "refs/remotes/origin/HEAD"],
+			"code": 0,
+			"stdout": "refs/remotes/origin/main\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "merge-base", "HEAD", "origin/main"],
+			"code": 0,
+			"stdout": "641b7ca3d343f67556a9ebe1e6d922943f4c789f\n",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"-M",
+				"641b7ca3d343f67556a9ebe1e6d922943f4c789f"
+			],
+			"code": 0,
+			"stdout": "diff --git a/a.ts b/a.ts\nindex cc798ff..66d48fc 100644\n--- a/a.ts\n+++ b/a.ts\n@@ -1 +1 @@\n-export const a = 1;\n+export const a = 2;\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "ls-files", "--others", "--exclude-standard", "-z"],
+			"code": 0,
+			"stdout": "scratch/part-001.ts\u0000scratch/part-002.ts\u0000scratch/part-003.ts\u0000scratch/part-004.ts\u0000scratch/part-005.ts\u0000scratch/part-006.ts\u0000scratch/part-007.ts\u0000scratch/part-008.ts\u0000scratch/part-009.ts\u0000scratch/part-010.ts\u0000scratch/part-011.ts\u0000scratch/part-012.ts\u0000scratch/part-013.ts\u0000scratch/part-014.ts\u0000scratch/part-015.ts\u0000scratch/part-016.ts\u0000scratch/part-017.ts\u0000scratch/part-018.ts\u0000scratch/part-019.ts\u0000scratch/part-020.ts\u0000scratch/part-021.ts\u0000scratch/part-022.ts\u0000scratch/part-023.ts\u0000scratch/part-024.ts\u0000scratch/part-025.ts\u0000scratch/part-026.ts\u0000scratch/part-027.ts\u0000scratch/part-028.ts\u0000scratch/part-029.ts\u0000scratch/part-030.ts\u0000scratch/part-031.ts\u0000scratch/part-032.ts\u0000scratch/part-033.ts\u0000scratch/part-034.ts\u0000scratch/part-035.ts\u0000scratch/part-036.ts\u0000scratch/part-037.ts\u0000scratch/part-038.ts\u0000scratch/part-039.ts\u0000scratch/part-040.ts\u0000scratch/part-041.ts\u0000scratch/part-042.ts\u0000scratch/part-043.ts\u0000scratch/part-044.ts\u0000scratch/part-045.ts\u0000scratch/part-046.ts\u0000scratch/part-047.ts\u0000scratch/part-048.ts\u0000scratch/part-049.ts\u0000scratch/part-050.ts\u0000scratch/part-051.ts\u0000scratch/part-052.ts\u0000scratch/part-053.ts\u0000scratch/part-054.ts\u0000scratch/part-055.ts\u0000scratch/part-056.ts\u0000scratch/part-057.ts\u0000scratch/part-058.ts\u0000scratch/part-059.ts\u0000scratch/part-060.ts\u0000scratch/part-061.ts\u0000scratch/part-062.ts\u0000scratch/part-063.ts\u0000scratch/part-064.ts\u0000scratch/part-065.ts\u0000scratch/part-066.ts\u0000scratch/part-067.ts\u0000scratch/part-068.ts\u0000scratch/part-069.ts\u0000scratch/part-070.ts\u0000scratch/part-071.ts\u0000scratch/part-072.ts\u0000scratch/part-073.ts\u0000scratch/part-074.ts\u0000scratch/part-075.ts\u0000scratch/part-076.ts\u0000scratch/part-077.ts\u0000scratch/part-078.ts\u0000scratch/part-079.ts\u0000scratch/part-080.ts\u0000scratch/part-081.ts\u0000scratch/part-082.ts\u0000scratch/part-083.ts\u0000scratch/part-084.ts\u0000scratch/part-085.ts\u0000scratch/part-086.ts\u0000scratch/part-087.ts\u0000scratch/part-088.ts\u0000scratch/part-089.ts\u0000scratch/part-090.ts\u0000scratch/part-091.ts\u0000scratch/part-092.ts\u0000scratch/part-093.ts\u0000scratch/part-094.ts\u0000scratch/part-095.ts\u0000scratch/part-096.ts\u0000scratch/part-097.ts\u0000scratch/part-098.ts\u0000scratch/part-099.ts\u0000scratch/part-100.ts\u0000scratch/part-101.ts\u0000",
+			"stderr": ""
+		}
+	],
+	"files": {},
+	"links": {}
+}

@@ -1,0 +1,18 @@
+{
+	"root": "/work/api",
+	"git": [
+		{
+			"args": ["rev-parse", "--show-toplevel"],
+			"code": 0,
+			"stdout": "/work/api\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "remote", "get-url", "origin"],
+			"code": 0,
+			"stdout": "git@gitlab.com:acme/api.git\n",
+			"stderr": ""
+		}
+	],
+	"files": {}
+}

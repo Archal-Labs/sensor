@@ -1,0 +1,38 @@
+{
+	"name": "@sensor-dev/cli",
+	"version": "0.2.0",
+	"description": "Command-line interface for Sensor code review, pull request findings, and verified autofix.",
+	"license": "MIT",
+	"homepage": "https://sensor.dev",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Archal-Labs/sensor.git"
+	},
+	"keywords": [
+		"sensor",
+		"code-review",
+		"pr-review",
+		"autofix",
+		"cli",
+		"github"
+	],
+	"type": "module",
+	"scripts": {
+		"build": "bun build main.ts --target=node --format=esm --banner='#!/usr/bin/env node' --outfile=dist/main.js && chmod +x dist/main.js",
+		"prepublishOnly": "bun run build"
+	},
+	"bin": {
+		"sensor": "dist/main.js"
+	},
+	"files": [
+		"dist/main.js",
+		"README.md",
+		"LICENSE"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=20"
+	}
+}

@@ -1,0 +1,48 @@
+{
+	"name": "@sensor-dev/plugin",
+	"version": "0.1.0",
+	"private": false,
+	"type": "module",
+	"license": "MIT",
+	"description": "Universal coding-agent skills, Claude Code plugin, and pre-commit hook for Sensor AI code review",
+	"homepage": "https://sensor.dev",
+	"bin": {
+		"sensor-plugin": "dist/cli.js"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"files": [
+		"dist",
+		"skills",
+		"hooks",
+		".claude-plugin",
+		"commands",
+		"README.md",
+		"LICENSE"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Archal-Labs/sensor.git"
+	},
+	"keywords": [
+		"sensor",
+		"code-review",
+		"pr-review",
+		"claude-code",
+		"codex",
+		"cursor",
+		"gemini-cli",
+		"opencode",
+		"skills",
+		"mcp",
+		"pre-commit"
+	],
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"build": "bun build src/cli.ts --target=node --format=esm --outfile=dist/cli.js && chmod +x dist/cli.js",
+		"prepublishOnly": "bun run build"
+	}
+}

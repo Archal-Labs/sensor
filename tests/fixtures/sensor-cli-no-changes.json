@@ -1,0 +1,54 @@
+{
+	"root": "/work/api",
+	"git": [
+		{
+			"args": ["rev-parse", "--show-toplevel"],
+			"code": 0,
+			"stdout": "/work/api\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "remote", "get-url", "origin"],
+			"code": 0,
+			"stdout": "git@github.com:acme/api.git\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "--short", "HEAD"],
+			"code": 0,
+			"stdout": "feature-x\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "refs/remotes/origin/HEAD"],
+			"code": 0,
+			"stdout": "refs/remotes/origin/main\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "merge-base", "HEAD", "origin/main"],
+			"code": 0,
+			"stdout": "f5cd686dce242b7447c0aabffbe78576d36e904f\n",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"-M",
+				"f5cd686dce242b7447c0aabffbe78576d36e904f"
+			],
+			"code": 0,
+			"stdout": "",
+			"stderr": ""
+		}
+	],
+	"files": {}
+}

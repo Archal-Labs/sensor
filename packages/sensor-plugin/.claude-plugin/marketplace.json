@@ -1,0 +1,15 @@
+{
+	"name": "sensor-marketplace",
+	"owner": {
+		"name": "Archal Labs",
+		"url": "https://sensor.dev"
+	},
+	"plugins": [
+		{
+			"name": "sensor",
+			"source": "./",
+			"description": "Universal coding-agent skills, slash commands, and pre-commit hook for Sensor AI code review.",
+			"version": "0.1.0"
+		}
+	]
+}

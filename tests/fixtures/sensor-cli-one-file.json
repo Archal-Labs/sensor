@@ -1,0 +1,56 @@
+{
+	"root": "/work/api",
+	"git": [
+		{
+			"args": ["rev-parse", "--show-toplevel"],
+			"code": 0,
+			"stdout": "/work/api\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "remote", "get-url", "origin"],
+			"code": 0,
+			"stdout": "git@github.com:acme/api.git\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "--short", "HEAD"],
+			"code": 0,
+			"stdout": "feature-x\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "refs/remotes/origin/HEAD"],
+			"code": 0,
+			"stdout": "refs/remotes/origin/main\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "merge-base", "HEAD", "origin/main"],
+			"code": 0,
+			"stdout": "8e15558d94915686097f127927d230a6c19eca88\n",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"-M",
+				"8e15558d94915686097f127927d230a6c19eca88"
+			],
+			"code": 0,
+			"stdout": "diff --git a/src/billing.ts b/src/billing.ts\nindex 3a7b9c7..30c2ea9 100644\n--- a/src/billing.ts\n+++ b/src/billing.ts\n@@ -1,7 +1,4 @@\n export function refund(order: Order): void {\n-\tif (order.refunded) {\n-\t\treturn;\n-\t}\n \tsendRefund(order.id, order.total);\n \torder.refunded = true;\n }\n",
+			"stderr": ""
+		}
+	],
+	"files": {
+		"/work/api/src/billing.ts": "export function refund(order: Order): void {\n\tsendRefund(order.id, order.total);\n\torder.refunded = true;\n}\n\nexport function total(order: Order): number {\n\treturn order.lines.reduce((sum, line) => sum + line.price, 0);\n}\n"
+	}
+}

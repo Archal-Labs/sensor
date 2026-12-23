@@ -1,0 +1,5 @@
+node_modules/
+src/sensor-cli/dist/
+packages/sensor-plugin/dist/
+*.tgz
+.DS_Store

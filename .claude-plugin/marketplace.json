@@ -1,0 +1,16 @@
+{
+	"name": "sensor-marketplace",
+	"description": "Official Sensor AI code review plugins, skills, slash commands, and hooks by Archal Labs.",
+	"owner": {
+		"name": "Archal Labs",
+		"url": "https://sensor.dev"
+	},
+	"plugins": [
+		{
+			"name": "sensor",
+			"source": "./packages/sensor-plugin",
+			"description": "Universal coding-agent skills, slash commands, and pre-commit hook for Sensor AI code review.",
+			"version": "0.1.0"
+		}
+	]
+}

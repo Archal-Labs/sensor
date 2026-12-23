@@ -1,0 +1,12 @@
+{
+	"root": "/work/api",
+	"git": [
+		{
+			"args": ["rev-parse", "--show-toplevel"],
+			"code": 128,
+			"stdout": "",
+			"stderr": "fatal: not a git repository (or any of the parent directories): .git\n"
+		}
+	],
+	"files": {}
+}

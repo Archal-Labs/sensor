@@ -1,0 +1,133 @@
+{
+	"root": "/work/api",
+	"git": [
+		{
+			"args": ["rev-parse", "--show-toplevel"],
+			"code": 0,
+			"stdout": "/work/api\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "remote", "get-url", "origin"],
+			"code": 0,
+			"stdout": "git@github.com:acme/api.git\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "--short", "HEAD"],
+			"code": 0,
+			"stdout": "feature-x\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "refs/remotes/origin/HEAD"],
+			"code": 0,
+			"stdout": "refs/remotes/origin/main\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "merge-base", "HEAD", "origin/main"],
+			"code": 0,
+			"stdout": "d1fe3e8972bc263341a266b089b20739139bbe5b\n",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"-M",
+				"d1fe3e8972bc263341a266b089b20739139bbe5b"
+			],
+			"code": 0,
+			"stdout": "diff --git a/.env.local b/.env.local\nindex 6e3d892..6f318d1 100644\n--- a/.env.local\n+++ b/.env.local\n@@ -1 +1 @@\n-API_KEY=placeholder\n+API_KEY=changed-placeholder\ndiff --git a/assets/logo.png b/assets/logo.png\nindex 45e0177..c10c2a6 100644\nBinary files a/assets/logo.png and b/assets/logo.png differ\ndiff --git a/src/billing.ts b/src/billing.ts\nindex 3a7b9c7..4c86f58 100644\n--- a/src/billing.ts\n+++ b/src/billing.ts\n@@ -2,10 +2,10 @@ export function refund(order: Order): void {\n \tif (order.refunded) {\n \t\treturn;\n \t}\n-\tsendRefund(order.id, order.total);\n-\torder.refunded = true;\n+\tsendRefund(order.id, order.total, \"committed\");\n+\torder.refunded = \"staged\";\n }\n \n export function total(order: Order): number {\n-\treturn order.lines.reduce((sum, line) => sum + line.price, 0);\n+\treturn /* unstaged */ order.lines.reduce((sum, line) => sum + line.price, 0);\n }\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "ls-files", "--others", "--exclude-standard", "-z"],
+			"code": 0,
+			"stdout": "deploy/id_rsa\u0000notes.ts\u0000",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"--no-index",
+				"--",
+				"/dev/null",
+				"notes.ts"
+			],
+			"code": 1,
+			"stdout": "diff --git a/notes.ts b/notes.ts\nnew file mode 100644\nindex 0000000..ed17375\n--- /dev/null\n+++ b/notes.ts\n@@ -0,0 +1 @@\n+export const notes = \"untracked\";\n",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--cached",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"-M",
+				"d1fe3e8972bc263341a266b089b20739139bbe5b"
+			],
+			"code": 0,
+			"stdout": "diff --git a/assets/logo.png b/assets/logo.png\nindex 45e0177..c10c2a6 100644\nBinary files a/assets/logo.png and b/assets/logo.png differ\ndiff --git a/src/billing.ts b/src/billing.ts\nindex 3a7b9c7..dd0ef53 100644\n--- a/src/billing.ts\n+++ b/src/billing.ts\n@@ -2,8 +2,8 @@ export function refund(order: Order): void {\n \tif (order.refunded) {\n \t\treturn;\n \t}\n-\tsendRefund(order.id, order.total);\n-\torder.refunded = true;\n+\tsendRefund(order.id, order.total, \"committed\");\n+\torder.refunded = \"staged\";\n }\n \n export function total(order: Order): number {\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "show", ":0:src/billing.ts"],
+			"code": 0,
+			"stdout": "export function refund(order: Order): void {\n\tif (order.refunded) {\n\t\treturn;\n\t}\n\tsendRefund(order.id, order.total, \"committed\");\n\torder.refunded = \"staged\";\n}\n\nexport function total(order: Order): number {\n\treturn order.lines.reduce((sum, line) => sum + line.price, 0);\n}\n",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"-M",
+				"d1fe3e8972bc263341a266b089b20739139bbe5b",
+				"HEAD"
+			],
+			"code": 0,
+			"stdout": "diff --git a/assets/logo.png b/assets/logo.png\nindex 45e0177..c10c2a6 100644\nBinary files a/assets/logo.png and b/assets/logo.png differ\ndiff --git a/src/billing.ts b/src/billing.ts\nindex 3a7b9c7..8bfdc51 100644\n--- a/src/billing.ts\n+++ b/src/billing.ts\n@@ -2,7 +2,7 @@ export function refund(order: Order): void {\n \tif (order.refunded) {\n \t\treturn;\n \t}\n-\tsendRefund(order.id, order.total);\n+\tsendRefund(order.id, order.total, \"committed\");\n \torder.refunded = true;\n }\n \n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "show", "HEAD:src/billing.ts"],
+			"code": 0,
+			"stdout": "export function refund(order: Order): void {\n\tif (order.refunded) {\n\t\treturn;\n\t}\n\tsendRefund(order.id, order.total, \"committed\");\n\torder.refunded = true;\n}\n\nexport function total(order: Order): number {\n\treturn order.lines.reduce((sum, line) => sum + line.price, 0);\n}\n",
+			"stderr": ""
+		}
+	],
+	"files": {
+		"/work/api/src/billing.ts": "export function refund(order: Order): void {\n\tif (order.refunded) {\n\t\treturn;\n\t}\n\tsendRefund(order.id, order.total, \"committed\");\n\torder.refunded = \"staged\";\n}\n\nexport function total(order: Order): number {\n\treturn /* unstaged */ order.lines.reduce((sum, line) => sum + line.price, 0);\n}\n",
+		"/work/api/notes.ts": "export const notes = \"untracked\";\n"
+	}
+}

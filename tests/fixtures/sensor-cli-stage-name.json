@@ -1,0 +1,67 @@
+{
+	"root": "/work/api",
+	"git": [
+		{
+			"args": ["rev-parse", "--show-toplevel"],
+			"code": 0,
+			"stdout": "/work/api\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "remote", "get-url", "origin"],
+			"code": 0,
+			"stdout": "git@github.com:acme/api.git\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "--short", "HEAD"],
+			"code": 0,
+			"stdout": "feature-x\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "refs/remotes/origin/HEAD"],
+			"code": 0,
+			"stdout": "refs/remotes/origin/main\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "merge-base", "HEAD", "origin/main"],
+			"code": 0,
+			"stdout": "1b935b9f08f28766a2c9c1c7b3025410c102fdfe\n",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--cached",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"-M",
+				"1b935b9f08f28766a2c9c1c7b3025410c102fdfe"
+			],
+			"code": 0,
+			"stdout": "diff --git a/2:foo b/2:foo\nindex f64dd80..a01b1a4 100644\n--- a/2:foo\n+++ b/2:foo\n@@ -1 +1 @@\n-two-colon-foo on main\n+two-colon-foo, staged\n* Unmerged path foo\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "show", ":0:2:foo"],
+			"code": 0,
+			"stdout": "two-colon-foo, staged\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "show", ":2:foo"],
+			"code": 0,
+			"stdout": "foo on feature-x, ours\n",
+			"stderr": ""
+		}
+	],
+	"files": {}
+}

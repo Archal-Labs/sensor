@@ -1,0 +1,15 @@
+{
+	"name": "sensor",
+	"version": "0.1.0",
+	"description": "Universal coding-agent skills, slash commands, and pre-commit hook for Sensor AI code review.",
+	"author": {
+		"name": "Archal Labs",
+		"url": "https://sensor.dev"
+	},
+	"homepage": "https://sensor.dev",
+	"repository": "https://github.com/Archal-Labs/sensor",
+	"license": "MIT",
+	"keywords": ["sensor", "code-review", "pr-review", "mcp", "pre-commit"],
+	"commands": "./commands",
+	"skills": "./skills"
+}

@@ -1,0 +1,93 @@
+{
+	"root": "/work/api",
+	"git": [
+		{
+			"args": ["rev-parse", "--show-toplevel"],
+			"code": 0,
+			"stdout": "/work/api\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "remote", "get-url", "origin"],
+			"code": 0,
+			"stdout": "git@github.com:acme/api.git\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "--short", "HEAD"],
+			"code": 0,
+			"stdout": "feature-x\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "symbolic-ref", "--quiet", "refs/remotes/origin/HEAD"],
+			"code": 0,
+			"stdout": "refs/remotes/origin/main\n",
+			"stderr": ""
+		},
+		{
+			"args": ["-C", "/work/api", "merge-base", "HEAD", "origin/main"],
+			"code": 0,
+			"stdout": "641b7ca3d343f67556a9ebe1e6d922943f4c789f\n",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"-M",
+				"641b7ca3d343f67556a9ebe1e6d922943f4c789f"
+			],
+			"code": 0,
+			"stdout": "diff --git a/notes.md b/notes.md\nnew file mode 120000\nindex 0000000..89f9dc8\n--- /dev/null\n+++ b/notes.md\n@@ -0,0 +1 @@\n+../outside-secret.txt\n\\ No newline at end of file\n",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"-M",
+				"641b7ca3d343f67556a9ebe1e6d922943f4c789f",
+				"HEAD"
+			],
+			"code": 0,
+			"stdout": "diff --git a/notes.md b/notes.md\nnew file mode 120000\nindex 0000000..89f9dc8\n--- /dev/null\n+++ b/notes.md\n@@ -0,0 +1 @@\n+../outside-secret.txt\n\\ No newline at end of file\n",
+			"stderr": ""
+		},
+		{
+			"args": [
+				"-C",
+				"/work/api",
+				"diff",
+				"--cached",
+				"--no-color",
+				"--no-ext-diff",
+				"--no-textconv",
+				"--no-relative",
+				"--src-prefix=a/",
+				"--dst-prefix=b/",
+				"-M",
+				"641b7ca3d343f67556a9ebe1e6d922943f4c789f"
+			],
+			"code": 0,
+			"stdout": "diff --git a/notes.md b/notes.md\nnew file mode 120000\nindex 0000000..89f9dc8\n--- /dev/null\n+++ b/notes.md\n@@ -0,0 +1 @@\n+../outside-secret.txt\n\\ No newline at end of file\n",
+			"stderr": ""
+		}
+	],
+	"files": {},
+	"links": {}
+}
